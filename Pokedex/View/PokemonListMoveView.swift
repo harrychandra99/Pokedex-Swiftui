@@ -9,12 +9,12 @@ import SwiftUI
 
 struct PokemonListMoveView: View {
     
-    let moves: [PokemonMoves]
+    let listMove: [PokemonMove]
         
         var body: some View {
-            List(moves, id: \.move.name) { move in
-                NavigationLink(value: move) {
-                    Text(move.move.name.capitalized)
+            List(listMove, id: \.move.name) { listMove in
+                NavigationLink(value: listMove) {
+                    Text(listMove.move.name.capitalized)
                 }
             }
             .navigationTitle("Moves List")
@@ -23,11 +23,11 @@ struct PokemonListMoveView: View {
 }
 
 #Preview {
-    let sampleMoves: [PokemonMoves] = [
-        PokemonMoves(move: NamedAPIResource(name: "tackle", url: "https://pokeapi.co/api/v2/move/1")),
-        PokemonMoves(move: NamedAPIResource(name: "vine-whip", url: "https://pokeapi.co/api/v2/move/22")),
-        PokemonMoves(move: NamedAPIResource(name: "ember", url: "https://pokeapi.co/api/v2/move/52"))
+    let sampleMoves: [PokemonMove] = [
+        PokemonMove(move: NamedAPIResource(name: "tackle", url: "https://pokeapi.co/api/v2/move/1")),
+        PokemonMove(move: NamedAPIResource(name: "vine-whip", url: "https://pokeapi.co/api/v2/move/22")),
+        PokemonMove(move: NamedAPIResource(name: "ember", url: "https://pokeapi.co/api/v2/move/52"))
     ]
 
-    PokemonMoveListView(moves: sampleMoves)
+    PokemonListMoveView(listMove: sampleMoves)
 }
